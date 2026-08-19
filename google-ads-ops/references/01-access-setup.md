@@ -19,7 +19,7 @@ three of them for you.
 | 2 | **`google-ads`** (official Python client) | `pip install google-ads` |
 | 3 | **`python-dotenv`** | `pip install python-dotenv` — loads `secrets.env` |
 | 4 | **`gcloud` CLI** | Only needed to mint the refresh token in step 3. [cloud.google.com/sdk](https://cloud.google.com/sdk/docs/install) |
-| 5 | **Git** | Not optional. This is the audit log. See [`03-write-gate.md`](03-write-gate.md#step-9--branch-and-commit-per-change). |
+| 5 | **Git** | Not optional. This is the audit log. See [`03-write-gate.md`](03-write-gate.md#step-8--commit). |
 | 6 | **A terminal agent** with permission to run commands in the project folder | Claude Code, Codex, whichever. What matters is that it runs in your terminal and auto-loads a project context file (`CLAUDE.md`, `AGENTS.md` — the name varies, the function does not). |
 
 > **Pin the Python path.** In the project `CLAUDE.md`, in caps:
@@ -55,7 +55,7 @@ continuing.**
 > whether it is a manager account. It is going to be how I discover and verify client account IDs."
 
 It cannot run until step 3, when authentication exists. Write it now, run it later. Implementation
-notes are in [`02-project-architecture.md`](02-project-architecture.md#coreaccountspy).
+notes are in [`02-project-architecture.md`](02-project-architecture.md#coreaccountspy--the-account-lister).
 
 ---
 
