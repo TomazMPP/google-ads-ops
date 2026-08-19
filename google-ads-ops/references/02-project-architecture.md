@@ -173,7 +173,35 @@ def write(customer_id: str, service_name: str, method_name: str,
 **Printing the mode and the account at the top of every run, every time**, is not decoration. It is
 what makes an accidental `--apply` visible in the terminal before the operator scrolls past it.
 
-### 5. Translate errors
+### 5. Resolve a client alias to a customer ID
+
+Every CLI in the project — read and write alike — accepts either a client slug or a raw customer
+ID, with **the raw ID taking precedence** when both are given. One resolver, in the engine, so that
+rule cannot drift between scripts.
+
+```python
+import tomllib   # tomli on Python < 3.11
+
+def resolve_account(client: str | None = None, account: str | None = None) -> str:
+    """Return a customer ID. A raw --account always wins over --client."""
+    if account:
+        return account.replace("-", "")
+    if not client:
+        sys.exit("[args] pass --client <slug> or --account <customer id>")
+
+    path = Path("clients") / client / "client.toml"
+    if not path.is_file():
+        sys.exit(f"[client] no such client: {client!r} (looked in {path})")
+
+    with open(path, "rb") as fh:
+        cfg = tomllib.load(fh)
+    return str(cfg["account"]["customer_id"]).replace("-", "")
+```
+
+The dash-stripping happens here and only here. A customer ID with dashes reaches the API as an
+unrelated-looking `USER_PERMISSION_DENIED`.
+
+### 6. Translate errors
 
 ```python
 def _explain(ex: GoogleAdsException) -> None:
