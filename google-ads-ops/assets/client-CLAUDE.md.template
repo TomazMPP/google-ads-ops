@@ -1,0 +1,153 @@
+<!--
+clients/<slug>/CLAUDE.md — auto-loaded by the agent when working in this folder.
+
+THIS FILE IS THE ASSET. The code rewrites itself in an afternoon; this is a
+year of the account.
+
+Sections 1–4 and 8 are human knowledge and CANNOT be derived from the API.
+Leave them marked ⚠️ PENDENTE and ask. An invented target CPA is worse than a
+blank one.
+
+Sections 5–7 are built from reads and updated every session.
+-->
+
+# Cliente: <Nome do Cliente>
+
+`clients/<slug>/` · customer ID `1234567890` · MCC `9876543210` · BRL · America/Sao_Paulo
+
+---
+
+## 1. Conta e objetivo
+
+> ⚠️ PENDENTE — preencher com o cliente.
+
+**Conversão principal:** `<Nome exato da ação de conversão>` (ID `<id>`), primária,
+contagem `<ONE_PER_CLICK | EVERY>`.
+
+**Meta de CPL:** R$ `<valor>`. Teto antes de escalar internamente: R$ `<valor>`.
+
+**Não conta como objetivo:**
+
+- `<Ação secundária>` (ID `<id>`) — `<por que não>`. Sinal secundário apenas.
+  **Nunca otimizar contra ela.**
+
+<!-- "Leads" resolve para três números diferentes na maioria das contas.
+     Nomeie o evento exato, com ID. -->
+
+---
+
+## 2. Negócio
+
+> ⚠️ PENDENTE — preencher com o cliente.
+
+**Nicho, na precisão que o leilão exige:** `<não "advocacia" — "trabalhista, lado do
+empregado">`
+
+- **Vende:** `<o que exatamente>`
+- **Ticket médio:** R$ `<valor>` · **Ciclo de venda:** `<prazo>`
+- **Atende:** `<região / restrições>`
+- **NÃO atende:** `<áreas, regiões, perfis — cada item aqui é fonte direta de negativa>`
+
+<!-- Se este campo disser só "advocacia", o agente vai propor duas praças
+     diferentes e você vai pagar pelas duas. -->
+
+---
+
+## 3. Pessoas
+
+> ⚠️ PENDENTE — preencher com o cliente.
+
+| Papel | Pessoa | Observação |
+| --- | --- | --- |
+| **Aprova escritas** | `<Nome>` | Única aprovação válida para o passo 5 do portão |
+| Recebe relatório | `<Nomes>` | `<periodicidade>` |
+| Fonte de verdade de campo | `<Nome>` | Quem sabe quais leads realmente fecharam |
+
+<!-- A última linha não é decoração: contagem de conversão não ordena
+     QUALIDADE de lead. A única fonte que ordena é quem atende. -->
+
+---
+
+## 4. Regras de escrita
+
+> ⚠️ PENDENTE — preencher com o cliente.
+
+- **Nunca** alterar a campanha `<Nome>` (`<id>`) sem `<Aprovador>` citá-la explicitamente.
+  `<motivo>`
+- **Teto de orçamento diário por campanha:** R$ `<valor>`. Acima disso é conversa
+  separada, não aprovação.
+- **Nunca** ativar correspondência ampla enquanto a conta não passar de 30 conversões/mês
+  na ação principal.
+- **Nunca** reativar aplicação automática de recomendações.
+- `<outras regras específicas do cliente>`
+
+---
+
+## 5. Marco de dados confiáveis
+
+> **Dados confiáveis a partir de `<AAAA-MM-DD>`.**
+>
+> `<Motivo — ex.: até essa data o formulário disparava a tag no carregamento da página,
+> não no envio. Tudo anterior está inflado em ~6x.>`
+>
+> **Nada anterior a essa data orienta lance, orçamento ou pausa.**
+
+<!-- Sem esta seção o agente justifica o lance de hoje com dado de três anos
+     atrás, e faz isso com muita confiança. -->
+
+**Aplicação automática de recomendações:** desligada · verificada na interface em `<data>`
+· `<quem verificou>`
+
+**Auto-tagging:** `<ativado / desativado>` — sem ele o GCLID não chega ao site e a
+importação de conversão offline não funciona.
+
+---
+
+## 6. Mapa de campanhas
+
+<!-- Regerar da conta, não editar à mão. Ver references/05-gaql-cookbook.md
+     "Campaign inventory". INCLUIR AS PAUSADAS: são as que ressuscitam por engano.
+     Nome mente; ID não mente. -->
+
+Última atualização: `<AAAA-MM-DD>`
+
+| ID | Nome | Tipo | Status | Orçamento diário | Estratégia de lance |
+| --- | --- | --- | --- | --- | --- |
+| `<id>` | `<nome>` | Search | ENABLED | R$ `<x>` | `<estratégia>` |
+| `<id>` | `<nome>` | Search | PAUSED | — | — |
+
+### Ações de conversão
+
+| ID | Nome | Primária? | Última conversão registrada |
+| --- | --- | --- | --- |
+| `<id>` | `<nome>` | sim | `<AAAA-MM-DD>` |
+
+### Listas de negativas compartilhadas
+
+| Lista | Anexada às campanhas |
+| --- | --- |
+| `<nome>` | `<ids>` |
+
+<!-- Campanha nova NÃO herda lista compartilhada. Reconferir depois de cada
+     criação de campanha. -->
+
+---
+
+## 7. Histórico
+
+<!-- Mais recente primeiro. TODA sessão gera uma entrada, inclusive
+     "medido, nada a mexer" — é o que impede a próxima sessão de
+     re-diagnosticar a mesma coisa e chegar a outra conclusão. -->
+
+- **`<AAAA-MM-DD>`** — `<o que foi feito ou medido>`. `<números que sustentam>`.
+  `<aprovado por / nada alterado>`.
+
+---
+
+## 8. Não reverter
+
+<!-- Decisões que parecem erradas e não são. Sem esta lista, você (ou o agente)
+     "conserta" a mesma coisa a cada três semanas, e cada conserto parece
+     perfeitamente razoável isoladamente. -->
+
+- **`<decisão que parece errada>`** — `<por que está certa>`. `<data / quem confirmou>`.

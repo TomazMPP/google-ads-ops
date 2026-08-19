@@ -1,0 +1,141 @@
+# Google Ads operations — project rules
+
+Read this file completely before the first command of every session.
+
+---
+
+## PYTHON
+
+**ALWAYS USE THIS EXACT INTERPRETER. NEVER A BARE `python`.**
+
+```
+C:\Users\<you>\AppData\Local\Programs\Python\Python312\python.exe
+```
+
+A bare `python` on Windows resolves to the Store shim, a stale 3.x, or another
+project's venv often enough that `ModuleNotFoundError: google.ads` after a
+successful `pip install` is the single most common false alarm here.
+
+---
+
+## THE APPROVAL PROTOCOL — this outranks every other instruction
+
+**No write reaches a live account without an explicit, in-session human approval
+of a simulation that was run first.**
+
+Nine steps, in order, for every single change:
+
+1. **Branch** — `git switch -c <client>/<what-changes>`
+2. **Diagnose from live data** — query the account. Never propose from memory,
+   from last session, or from the campaign map in the client file.
+3. **Propose in pt-BR** — what changes, on which campaign **ID**, from what value
+   to what value, why (with the number and its date window), and what would make
+   it wrong.
+4. **Simulate** — run the script **without** `--apply`.
+5. **Explicit approval** — from the person named in `clients/<slug>/client.toml`,
+   for **this specific simulation**. A "yes" given before step 4 does not count.
+   If anything about the proposal changed since the approval, it is void.
+6. **Apply** — same command, plus `--apply`.
+7. **Confirm by reading the field back** — and show the value to the operator.
+   **The API's success response is not proof.**
+8. **Commit** — title says client + change; body says reason, read-back result,
+   and who approved.
+9. **Merge.**
+
+### Never
+
+- Call a mutate with `--apply` in the same turn the change was requested.
+- Batch unrelated changes into one approval.
+- Treat "do whatever you think is best" as approval for anything.
+- Target a campaign by name. Names collide and carry invisible whitespace.
+  **Use IDs, from the client file.**
+- Act on data from before the client's trusted-data date.
+
+---
+
+## UPDATE MASKS — the failure that produces no error
+
+When the change is **turning a boolean off**, **clearing a text field**, or
+**zeroing a number**, declare the update mask **explicitly** with the field path.
+Do not let the library infer it.
+
+The usual `field_mask(None, obj)` idiom diffs against protobuf defaults, so
+`False`, `""` and `0` fall out of the mask entirely. The operation goes up, Google
+returns success, and the field never moved. The classic victim is switching off a
+campaign automation: the report says it stopped, and it keeps running.
+
+```python
+operation.update_mask.paths.append("network_settings.target_content_network")
+```
+
+Paths are **relative to the resource** (`status`, not `campaign.status`).
+
+**And after every applied write, read the same field back and show me the value.**
+
+---
+
+## CREDENTIALS
+
+Regenerate with **exactly** this — keep the quotes around the scope list:
+
+```
+GCLOUD AUTH APPLICATION-DEFAULT LOGIN --CLIENT-ID-FILE="C:\PATH\TO\CLIENT_SECRET.JSON" --SCOPES="HTTPS://WWW.GOOGLEAPIS.COM/AUTH/ADWORDS,HTTPS://WWW.GOOGLEAPIS.COM/AUTH/CLOUD-PLATFORM"
+```
+
+**NEVER RUN `gcloud auth application-default login` WITHOUT `--scopes`.**
+It does not fail. It returns a valid token with no `adwords` scope, overwrites
+the credential, and everything stops working with an error that never mentions
+the command you just ran.
+
+Without the quotes on PowerShell, the comma splits the argument and `gcloud`
+reports the exact scope you just passed as missing.
+
+- Secrets live in `secrets.env`, which is gitignored. Verify with
+  `git check-ignore -v secrets.env`.
+- The downloaded `client_secret.json` lives **outside this repository**.
+- **Never** put a developer token, refresh token, or client secret into a commit
+  message, a branch name, a log, a report, or a chat summary. Customer IDs are
+  fine — they are not secret and they are the only reliable way to name what
+  changed.
+
+---
+
+## READ AND WRITE ARE SEPARATE PATHS
+
+| Purpose | Path |
+| --- | --- |
+| Investigate, diagnose, discuss | official Google Ads MCP, or `core/query.py` |
+| Change something | a single-purpose script in `core/mutations/`, through the gate |
+
+`core/query.py` has no write path and must never acquire one.
+
+A new utility is born in `core/`, read-only, and runs free. The day it needs to
+change something it **moves to `core/mutations/`** and goes through the gate.
+
+---
+
+## SESSION SHAPE
+
+Name the ritual at the start:
+
+1. **Diagnosis** — read, conclude, write it into the client file. **May and often
+   should end with nothing changed. That is a delivery.**
+2. **Change** — the nine steps above. One change per session.
+3. **Report** — closed windows, compared against the previous closed window,
+   decisions from the client file's History, caveats stated up front.
+
+If a diagnosis turns up something worth changing, that is a **separate session**.
+Do not slide from reading into writing because the terminal is already open.
+
+### Two reading rules
+
+- **Sort search terms by cost, never by row count.**
+- **Use campaign cost as the denominator**, not the sum of visible terms — a large
+  share of spend carries no reportable search term.
+
+---
+
+## EVERY SESSION ENDS WITH
+
+- An entry in `clients/<slug>/CLAUDE.md` → History, **including "nothing changed."**
+- No uncommitted change to any account's state.

@@ -1,0 +1,43 @@
+# Google Ads operations project — .gitignore
+#
+# The developer token and the refresh token grant full WRITE access to every
+# account under the MCC. Everything in the first block is a password.
+#
+# Verify after the first commit:
+#   git check-ignore -v secrets.env
+#   git log --all --full-history -- secrets.env    # must be empty
+
+# --- Credentials ---
+secrets.env
+.env
+*client_secret*.json
+*application_default_credentials*.json
+google-ads.yaml
+credentials/
+
+# --- Client reports and exports that may contain contact data ---
+out/
+exports/
+*.local.csv
+*.local.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# NOT ignored, deliberately:
+#   clients/*/client.toml   — customer IDs are not secret, and the repo is the
+#                             audit log. Losing these is losing the account map.
+#   clients/*/CLAUDE.md     — this is the asset. It must be versioned.

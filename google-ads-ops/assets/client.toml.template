@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------------------
+# clients/<slug>/client.toml
+#
+# Facts a script reads. Everything a human needs to know lives in the CLAUDE.md
+# next to this file. Keep this one short and free of judgement.
+# ---------------------------------------------------------------------------
+
+[account]
+# Folder name and CLI alias: `--client acme`
+slug = "acme"
+
+# Target account. DIGITS ONLY, no dashes.
+customer_id = "1234567890"
+
+# Verify against core/accounts.py output rather than typing it from the UI.
+descriptive_name = "ACME Advocacia — Search"
+currency         = "BRL"
+time_zone        = "America/Sao_Paulo"
+
+# The MCC. Identical across every client file in the project.
+login_customer_id = "9876543210"
+
+[reporting]
+# Language for proposals, simulation summaries and client reports.
+# Code, commits and script output stay in English.
+language = "pt-BR"
+
+[limits]
+# Hard ceilings the agent must not cross. A change that would exceed one of
+# these is not an approval request — it is a separate conversation about
+# whether the ceiling moves. Amounts in the account currency.
+max_daily_budget_per_campaign = 200.0
+target_cpa                    = 250.0
+
+[data]
+# Nothing before this date informs a bid, a budget or a pause.
+# The reasoning behind the date belongs in CLAUDE.md, in bold.
+trusted_from = "2026-03-14"
+
+[approval]
+# The one person whose "yes" is valid for step 5 of the write gate.
+approver = "Marina Duarte"
